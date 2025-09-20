@@ -1,0 +1,121 @@
+<div class="page-header">
+  <div class="container">
+    <h1>Nuestros Productos</h1>
+    <p>Descubre nuestros pasteles, postres y dulces artesanales</p>
+  </div>
+</div>
+
+<section class="products-section">
+  <div class="container">
+    <div class="filters">
+      <h3>Filtrar por categoría:</h3>
+      <div class="filter-buttons">
+        <button 
+          *ngFor="let categoria of categorias" 
+          [class.active]="categoriaSeleccionada === categoria"
+          (click)="seleccionarCategoria(categoria)"
+          class="filter-btn">
+          {{ categoria }}
+        </button>
+      </div>
+    </div>
+
+    <div class="products-grid">
+      <div *ngFor="let producto of filtrarProductos()" class="product-card">
+        <div class="product-image">
+          <span class="product-emoji">{{ producto.imagen }}</span>
+        </div>
+        <div class="product-info">
+          <div class="product-category">{{ producto.categoria }}</div>
+          <h3 class="product-name">{{ producto.nombre }}</h3>
+          <p class="product-description">{{ producto.descripcion }}</p>
+          <div class="product-price">${{ producto.precio | number:'1.2-2' }}</div>
+          <button class="btn btn-primary">Más Información</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features-section">
+  <div class="container">
+    <h2>¿Por qué elegir nuestros productos?</h2>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🎂</div>
+        <h3>Calidad Artesanal</h3>
+        <p>Todos nuestros productos son elaborados con ingredientes frescos y de alta calidad.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🚚</div>
+        <h3>Entrega a Domicilio</h3>
+        <p>Entregamos tus dulces y pasteles frescos directamente a tu puerta.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🍫</div>
+        <h3>Variedad de Sabores</h3>
+        <p>Desde clásicos hasta innovadores, tenemos algo delicioso para cada gusto.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💳</div>
+        <h3>Pagos Seguros</h3>
+        <p>Compra con confianza, usando métodos de pago 100% seguros.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section">
+  <div class="container">
+    <h2>Lo que dicen nuestros clientes</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-content">
+          <p>"Los pasteles son espectaculares y llegaron frescos. ¡Mi familia encantada!"</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩‍🍳</div>
+          <div class="author-info">
+            <h4>María López</h4>
+            <span>Cliente Feliz</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-content">
+          <p>"Excelente atención y variedad de postres. Siempre cumplen con los pedidos."</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">👨‍🍳</div>
+          <div class="author-info">
+            <h4>Carlos Méndez</h4>
+            <span>Cliente Regular</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-content">
+          <p>"Recomiendo Dulces Delicias para todo tipo de celebraciones. ¡Muy profesional!"</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩‍🍳</div>
+          <div class="author-info">
+            <h4>Laura Fernández</h4>
+            <span>Cliente Satisfecha</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>¿Listo para endulzar tu día?</h2>
+    <p>Contáctanos y pide tus pasteles, postres o dulces favoritos</p>
+    <div class="cta-buttons">
+      <a href="mailto:ventas@dulcesdelicias.com" class="btn btn-primary">Realizar Pedido</a>
+      <a routerLink="/nosotros" class="btn btn-secondary">Conocer Más</a>
+    </div>
+  </div>
+</section>
